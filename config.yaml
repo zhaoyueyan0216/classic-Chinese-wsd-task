@@ -1,0 +1,53 @@
+# ============================================================================
+# 汉语词义演变 RAG 系统 - 配置文件
+# ============================================================================
+
+# API 配置
+api:
+  # API Key (也可通过环境变量 OPENAI_API_KEY 设置)
+  api_key: "sk-5d57ea70b9904a449772f2e1c609f06c"
+  # API Base URL (也可通过环境变量 OPENAI_BASE_URL 设置)
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+# 模型配置
+models:
+  # LLM 模型 (用于生成)
+  llm_model: "deepseek-v3.2-exp"
+  # Embedding 模型 (用于向量化)
+  embedding_model: "text-embedding-v3"
+  # Embedding 向量维度 (text-embedding-v3 为 1024)
+  embedding_dim: 1024
+  # Judge 模型 (用于评估)
+  judge_model: "deepseek-v3.2-exp"
+  # 本地 reranker 模型文件路径
+  reranker_path: "models/cross_encoder_reranker.bin"
+
+# RAG 配置
+rag:
+  # 工作目录 (存储索引文件)
+  working_dir: "./rag_storage"
+  # 检索返回的文档数量
+  top_k: 5
+  # 查询模式: hybrid, local, global, naive
+  query_mode: "naive"
+
+# 文件路径配置
+paths:
+  # 知识库文件 (Excel)
+  knowledge_base: "datatest.xlsx"
+  # 测试集文件 (JSON)
+  benchmark: "benchmark爱n10.json"
+  # 输出目录
+  output_dir: "./outputs"
+
+# 高级配置
+advanced:
+  rebuild_index: true             # 是否每次运行时重建索引
+  enable_image_processing: false  # 是否启用图像处理
+  enable_table_processing: true   # 是否启用表格处理
+  enable_equation_processing: false  # 是否启用公式处理
+  
+  # 新增: 内容处理模式
+  # - "separate": 每个义项作为独立的文本chunk (推荐，检索更精确)
+  # - "table": 使用表格格式处理义项数据
+  content_mode: "separate"
